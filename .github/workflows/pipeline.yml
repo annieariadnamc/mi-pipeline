@@ -1,0 +1,38 @@
+name: Pipeline CI/CD
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build-test-deploy:
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compilación / Validación
+        run: |
+          python -m py_compile app.py
+          echo "Compilación exitosa"
+
+      - name: Ejecutar pruebas unitarias
+        run: |
+          python -m unittest test_app.py
+          echo "Pruebas exitosas"
+
+      - name: Despliegue simulado
+        run: |
+          mkdir -p staging
+          cp app.py staging/
+          echo "Despliegue exitoso"
+          echo "Archivos copiados a la carpeta staging"
